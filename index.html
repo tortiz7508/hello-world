@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World — From Space</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dynamic star canvas -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Shooting stars container -->
+  <div id="shooting-stars"></div>
+
+  <!-- Main scene -->
+  <div class="scene">
+
+    <!-- Nebula clouds -->
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+
+    <!-- Moon -->
+    <div class="moon">
+      <div class="moon-crater moon-crater-1"></div>
+      <div class="moon-crater moon-crater-2"></div>
+      <div class="moon-crater moon-crater-3"></div>
+    </div>
+
+    <!-- Satellite -->
+    <div class="satellite" aria-hidden="true">
+      <div class="satellite-body"></div>
+      <div class="solar-panel solar-panel-left"></div>
+      <div class="solar-panel solar-panel-right"></div>
+      <div class="satellite-antenna"></div>
+    </div>
+
+    <!-- Hello World text -->
+    <main class="hello-container">
+      <p class="tagline">Transmitted from Low Earth Orbit</p>
+      <h1 class="hello-text">
+        <span class="hello-word" id="hello-word">Hello</span>
+        <span class="world-word" id="world-word">World</span>
+      </h1>
+      <p class="sub-text">— 408 km above the surface —</p>
+      <div class="signal-bar">
+        <div class="signal-fill"></div>
+      </div>
+      <p class="signal-label">SIGNAL STRENGTH ████████░░ 82%</p>
+    </main>
+
+    <!-- Earth horizon -->
+    <div class="earth-wrapper">
+      <div class="atmosphere-glow"></div>
+      <div class="earth">
+        <!-- SVG continent shapes -->
+        <svg class="continents" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cloud wisps -->
+          <ellipse cx="200" cy="60" rx="120" ry="18" fill="rgba(255,255,255,0.12)" />
+          <ellipse cx="320" cy="45" rx="90"  ry="14" fill="rgba(255,255,255,0.08)" />
+          <ellipse cx="600" cy="80" rx="160" ry="22" fill="rgba(255,255,255,0.10)" />
+          <ellipse cx="780" cy="55" rx="100" ry="16" fill="rgba(255,255,255,0.07)" />
+          <ellipse cx="1050" cy="70" rx="140" ry="20" fill="rgba(255,255,255,0.11)" />
+          <ellipse cx="1300" cy="50" rx="110" ry="15" fill="rgba(255,255,255,0.08)" />
+          <!-- Land masses -->
+          <path d="M80,140 Q130,100 200,120 Q260,140 240,180 Q200,210 150,195 Q90,185 80,140Z"
+                fill="rgba(34,139,87,0.45)" />
+          <path d="M350,100 Q430,70 520,90 Q580,110 560,160 Q520,195 440,185 Q370,170 350,100Z"
+                fill="rgba(34,139,87,0.40)" />
+          <path d="M700,120 Q780,90 860,100 Q920,115 910,160 Q870,195 800,185 Q720,172 700,120Z"
+                fill="rgba(34,139,87,0.38)" />
+          <path d="M1100,90 Q1180,65 1260,80 Q1320,98 1300,148 Q1260,178 1190,168 Q1110,155 1100,90Z"
+                fill="rgba(34,139,87,0.42)" />
+          <path d="M960,150 Q1010,130 1060,145 Q1090,165 1060,195 Q1020,210 975,200 Q945,185 960,150Z"
+                fill="rgba(34,139,87,0.30)" />
+          <!-- Arctic ice cap hint -->
+          <path d="M0,200 Q200,170 400,190 Q600,205 800,185 Q1000,165 1200,188 Q1350,205 1440,195 L1440,300 L0,300Z"
+                fill="rgba(200,230,255,0.15)" />
+        </svg>
+
+        <!-- Ocean shimmer -->
+        <div class="ocean-shimmer"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Astronaut floating in corner -->
+  <div class="astronaut" aria-label="Floating astronaut">
+    <div class="astronaut-helmet">
+      <div class="visor"></div>
+      <div class="visor-glare"></div>
+    </div>
+    <div class="astronaut-body">
+      <div class="suit-patch"></div>
+    </div>
+    <div class="astronaut-arm astronaut-arm-left"></div>
+    <div class="astronaut-arm astronaut-arm-right"></div>
+    <div class="astronaut-leg astronaut-leg-left"></div>
+    <div class="astronaut-leg astronaut-leg-right"></div>
+    <div class="tether"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
