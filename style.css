@@ -1,0 +1,553 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #020408;
+  font-family: 'Courier New', Courier, monospace;
+  color: #e8f4ff;
+}
+
+/* ===== STARFIELD CANVAS ===== */
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== SHOOTING STARS ===== */
+#shooting-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: shoot linear forwards;
+  opacity: 0;
+}
+
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(to left, white, transparent);
+}
+
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(600px, 300px); }
+}
+
+/* ===== SCENE WRAPPER ===== */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== NEBULA CLOUDS ===== */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nebula-1 {
+  width: 500px;
+  height: 300px;
+  top: 5%;
+  left: -8%;
+  background: radial-gradient(ellipse, rgba(80, 20, 130, 0.25) 0%, transparent 70%);
+  animation: nebula-drift 18s ease-in-out infinite alternate;
+}
+
+.nebula-2 {
+  width: 400px;
+  height: 250px;
+  top: 10%;
+  right: -5%;
+  background: radial-gradient(ellipse, rgba(10, 60, 120, 0.30) 0%, transparent 70%);
+  animation: nebula-drift 22s ease-in-out infinite alternate-reverse;
+}
+
+.nebula-3 {
+  width: 300px;
+  height: 200px;
+  top: 30%;
+  left: 40%;
+  background: radial-gradient(ellipse, rgba(120, 40, 20, 0.15) 0%, transparent 70%);
+  animation: nebula-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes nebula-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(20px, 10px) scale(1.05); }
+  100% { transform: translate(-10px, 20px) scale(0.97); }
+}
+
+/* ===== MOON ===== */
+.moon {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0e8d0 0%, #c8b89a 40%, #9a8870 100%);
+  box-shadow:
+    inset -8px -8px 20px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(220, 200, 160, 0.2),
+    0 0 60px rgba(220, 200, 160, 0.08);
+  animation: moon-glow 6s ease-in-out infinite alternate;
+  z-index: 3;
+}
+
+.moon-crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.moon-crater-1 { width: 16px; height: 16px; top: 20%; left: 25%; }
+.moon-crater-2 { width: 10px; height: 10px; top: 55%; left: 55%; }
+.moon-crater-3 { width: 8px;  height: 8px;  top: 35%; left: 60%; }
+
+@keyframes moon-glow {
+  from { box-shadow: inset -8px -8px 20px rgba(0,0,0,0.4), 0 0 30px rgba(220,200,160,0.2), 0 0 60px rgba(220,200,160,0.08); }
+  to   { box-shadow: inset -8px -8px 20px rgba(0,0,0,0.4), 0 0 40px rgba(220,200,160,0.35), 0 0 80px rgba(220,200,160,0.15); }
+}
+
+/* ===== SATELLITE ===== */
+.satellite {
+  position: absolute;
+  top: 15%;
+  left: 10%;
+  z-index: 4;
+  animation: satellite-orbit 35s linear infinite;
+  transform-origin: calc(50vw - 10%) calc(50vh - 15%);
+}
+
+@keyframes satellite-orbit {
+  from { transform: rotate(0deg) translateX(0); }
+  to   { transform: rotate(360deg) translateX(0); }
+}
+
+.satellite-body {
+  width: 28px;
+  height: 16px;
+  background: linear-gradient(135deg, #d0d8e8 0%, #8898b0 100%);
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.solar-panel {
+  position: absolute;
+  width: 40px;
+  height: 12px;
+  background: linear-gradient(180deg, #1a3a6e 0%, #2a5ab8 40%, #1a3a6e 100%);
+  border: 1px solid rgba(80, 140, 255, 0.5);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.solar-panel-left  { right: calc(100% + 4px); }
+.solar-panel-right { left:  calc(100% + 4px); }
+
+/* panel grid lines */
+.solar-panel::before,
+.solar-panel::after {
+  content: '';
+  position: absolute;
+  background: rgba(80, 140, 255, 0.4);
+}
+.solar-panel::before { width: 1px; height: 100%; left: 33%; top: 0; }
+.solar-panel::after  { width: 1px; height: 100%; left: 66%; top: 0; }
+
+.satellite-antenna {
+  position: absolute;
+  width: 1px;
+  height: 10px;
+  background: #a0b0c0;
+  bottom: 100%;
+  left: 70%;
+}
+
+.satellite-antenna::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c0d0e0;
+  top: -4px;
+  left: -2px;
+}
+
+/* ===== HELLO WORLD CONTAINER ===== */
+.hello-container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  margin-bottom: 22vh;
+  user-select: none;
+}
+
+.tagline {
+  font-size: clamp(0.6rem, 1.2vw, 0.85rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(140, 200, 255, 0.65);
+  margin-bottom: 1rem;
+  animation: fade-in 2s ease forwards;
+}
+
+.hello-text {
+  display: flex;
+  gap: clamp(0.4rem, 2vw, 1.2rem);
+  align-items: baseline;
+  justify-content: center;
+  line-height: 1;
+}
+
+.hello-word {
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900;
+  font-family: 'Arial Black', 'Impact', sans-serif;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 0%, #a8d4ff 45%, #5aaeff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 18px rgba(80, 160, 255, 0.7))
+          drop-shadow(0 0 40px rgba(80, 160, 255, 0.35));
+  animation: hello-appear 1.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+             text-pulse 4s ease-in-out 1.5s infinite alternate;
+  opacity: 0;
+}
+
+.world-word {
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900;
+  font-family: 'Arial Black', 'Impact', sans-serif;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 0%, #b8f0cc 45%, #40d080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 18px rgba(40, 200, 100, 0.7))
+          drop-shadow(0 0 40px rgba(40, 200, 100, 0.35));
+  animation: world-appear 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both,
+             text-pulse-green 4s ease-in-out 2s infinite alternate;
+  opacity: 0;
+}
+
+@keyframes hello-appear {
+  from { opacity: 0; transform: translateY(-40px) scale(0.85); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes world-appear {
+  from { opacity: 0; transform: translateY(40px) scale(0.85); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes text-pulse {
+  from { filter: drop-shadow(0 0 18px rgba(80,160,255,0.7)) drop-shadow(0 0 40px rgba(80,160,255,0.35)); }
+  to   { filter: drop-shadow(0 0 28px rgba(80,160,255,1.0)) drop-shadow(0 0 60px rgba(80,160,255,0.55)); }
+}
+
+@keyframes text-pulse-green {
+  from { filter: drop-shadow(0 0 18px rgba(40,200,100,0.7)) drop-shadow(0 0 40px rgba(40,200,100,0.35)); }
+  to   { filter: drop-shadow(0 0 28px rgba(40,200,100,1.0)) drop-shadow(0 0 60px rgba(40,200,100,0.55)); }
+}
+
+.sub-text {
+  font-size: clamp(0.6rem, 1.1vw, 0.8rem);
+  letter-spacing: 0.3em;
+  color: rgba(160, 210, 255, 0.5);
+  margin-top: 1rem;
+  animation: fade-in 3s ease 0.8s forwards;
+  opacity: 0;
+}
+
+/* Signal bar */
+.signal-bar {
+  width: clamp(140px, 20vw, 240px);
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  margin: 1.4rem auto 0.4rem;
+  overflow: hidden;
+  animation: fade-in 3s ease 1.2s forwards;
+  opacity: 0;
+}
+
+.signal-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3a8fff, #40d080);
+  border-radius: 2px;
+  animation: signal-grow 2.5s ease 1.6s forwards;
+}
+
+@keyframes signal-grow {
+  from { width: 0%; }
+  to   { width: 82%; }
+}
+
+.signal-label {
+  font-size: clamp(0.45rem, 0.9vw, 0.65rem);
+  letter-spacing: 0.25em;
+  color: rgba(80, 160, 255, 0.5);
+  text-transform: uppercase;
+  animation: fade-in 3s ease 1.4s forwards;
+  opacity: 0;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== EARTH HORIZON ===== */
+.earth-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140vw;
+  z-index: 5;
+}
+
+.atmosphere-glow {
+  position: absolute;
+  bottom: calc(100% - 30px);
+  left: 0;
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(30, 100, 200, 0.08) 30%,
+    rgba(40, 130, 220, 0.25) 60%,
+    rgba(60, 160, 255, 0.45) 80%,
+    rgba(80, 180, 255, 0.60) 100%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Second inner glow ring */
+.atmosphere-glow::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, rgba(100, 200, 255, 0.35));
+  filter: blur(6px);
+}
+
+.earth {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  border-radius: 50% 50% 0 0 / 80px 80px 0 0;
+  background: linear-gradient(
+    180deg,
+    #0a3a6e 0%,
+    #0d4a8a 15%,
+    #0f5aa0 30%,
+    #1070bb 50%,
+    #1280c5 70%,
+    #155a90 100%
+  );
+  overflow: hidden;
+  box-shadow: inset 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.continents {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: continent-shift 60s linear infinite;
+}
+
+@keyframes continent-shift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ocean-shimmer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 200px 40px at 20% 40%, rgba(255,255,255,0.06) 0%, transparent 100%),
+    radial-gradient(ellipse 160px 30px at 60% 60%, rgba(255,255,255,0.04) 0%, transparent 100%),
+    radial-gradient(ellipse 120px 25px at 85% 35%, rgba(255,255,255,0.05) 0%, transparent 100%);
+  animation: shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  from { opacity: 0.6; }
+  to   { opacity: 1.0; }
+}
+
+/* ===== ASTRONAUT ===== */
+.astronaut {
+  position: absolute;
+  bottom: 28%;
+  right: 7%;
+  width: 60px;
+  z-index: 8;
+  animation: float 7s ease-in-out infinite alternate,
+             spin-slow 40s linear infinite;
+  transform-origin: center center;
+  filter: drop-shadow(0 0 8px rgba(160, 210, 255, 0.3));
+}
+
+@keyframes float {
+  from { transform: translateY(0px) rotate(-5deg); }
+  to   { transform: translateY(-18px) rotate(5deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.astronaut-helmet {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #e8f0f8 0%, #c0ccd8 50%, #90a0b0 100%);
+  box-shadow: inset -4px -4px 10px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.4);
+  position: relative;
+  margin: 0 auto;
+}
+
+.visor {
+  position: absolute;
+  width: 20px;
+  height: 14px;
+  background: linear-gradient(135deg, rgba(80,160,220,0.9), rgba(20,80,140,0.95));
+  border-radius: 50%;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 1px 4px rgba(255,255,255,0.3);
+}
+
+.visor-glare {
+  position: absolute;
+  width: 6px;
+  height: 4px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 50%;
+  top: 28%;
+  left: 60%;
+  transform: rotate(-20deg);
+}
+
+.astronaut-body {
+  width: 36px;
+  height: 28px;
+  background: radial-gradient(circle at 40% 35%, #e8eef4 0%, #c0ccda 60%, #9aaaba 100%);
+  border-radius: 10px 10px 8px 8px;
+  margin: 2px auto 0;
+  position: relative;
+  box-shadow: inset -3px -3px 8px rgba(0,0,0,0.2);
+}
+
+.suit-patch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6040, #ff3020);
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  box-shadow: 0 0 4px rgba(255, 80, 40, 0.6);
+}
+
+.astronaut-arm {
+  position: absolute;
+  width: 10px;
+  height: 22px;
+  background: linear-gradient(180deg, #d0dce8, #a0b0c0);
+  border-radius: 5px;
+  top: 42px;
+  box-shadow: inset -2px -2px 5px rgba(0,0,0,0.2);
+}
+
+.astronaut-arm-left  { left: 0;   transform: rotate(20deg);  transform-origin: top center; }
+.astronaut-arm-right { right: 0;  transform: rotate(-20deg); transform-origin: top center; }
+
+.astronaut-leg {
+  position: absolute;
+  width: 12px;
+  height: 18px;
+  background: linear-gradient(180deg, #c0ccd8, #909aaa);
+  border-radius: 5px 5px 3px 3px;
+  top: 66px;
+  box-shadow: inset -2px -2px 5px rgba(0,0,0,0.2);
+}
+
+.astronaut-leg-left  { left: 6px; }
+.astronaut-leg-right { right: 6px; }
+
+.tether {
+  position: absolute;
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(200,220,255,0.6), transparent);
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .moon     { width: 52px; height: 52px; top: 5%; right: 6%; }
+  .satellite { top: 12%; left: 5%; }
+  .astronaut { right: 3%; bottom: 26%; width: 44px; }
+  .earth    { height: 220px; }
+  .atmosphere-glow { height: 90px; }
+}
